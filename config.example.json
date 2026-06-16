@@ -1,0 +1,4 @@
+{
+  "whisper_model": "medium",
+  "huggingface_token": ""
+}

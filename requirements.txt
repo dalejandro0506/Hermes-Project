@@ -1,0 +1,31 @@
+# --- GUI ---
+customtkinter>=5.2.2
+
+# --- Transcripción local (Whisper) ---
+faster-whisper>=1.0.3
+
+# --- PyTorch (motor de inferencia para Whisper y pyannote) ---
+# En Windows con GPU NVIDIA, instala primero la build CUDA siguiendo las
+# instrucciones del README (sección "Instalación con soporte GPU/CUDA")
+# antes de instalar el resto de este archivo.
+torch>=2.2.0
+torchaudio>=2.2.0
+
+# --- Diarización de hablantes ---
+# pyannote.audio >= 4.0 normalmente decodifica el audio con "torchcodec",
+# que en Windows requiere DLLs de FFmpeg que no vienen en una instalación
+# normal (falla con "NameError: name 'AudioDecoder' is not defined"). Para
+# evitarlo, speaker_engine.py convierte el archivo a WAV usando el binario
+# "ffmpeg" (ya requerido por la app, ver README sección 1) y lo pasa a
+# pyannote como audio en memoria, sin pasar por torchcodec. No fijar
+# pyannote.audio<4.0: la serie 3.x es incompatible con las versiones
+# recientes de torchaudio (falta 'AudioMetaData').
+pyannote.audio>=4.0
+
+# --- Exportación ---
+python-docx>=1.1.0
+openpyxl>=3.1.2
+
+# --- Utilidades ---
+numpy>=1.24.0
+soundfile>=0.12.1
