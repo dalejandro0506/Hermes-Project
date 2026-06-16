@@ -1,10 +1,10 @@
-"""Application entry point for the audio/video transcription tool.
+"""Hermes — application entry point for the audio/video transcription tool.
 
 Run with::
 
     python main.py
 
-from within the ``app`` directory, or via ``Iniciar_Transcriptor.bat`` /
+from within the ``app`` directory, or via ``Iniciar_Hermes.bat`` /
 the desktop shortcut created by ``Crear acceso directo en el Escritorio.vbs``.
 
 This module is intentionally defensive about startup failures: if a required
@@ -59,14 +59,14 @@ def _show_startup_error(title: str, message: str) -> None:
 
 def main() -> None:
     """Initialize logging, build the main window and run the event loop."""
-    logger.info("Starting Transcriptor application")
+    logger.info("Starting Hermes application")
 
     try:
         from gui.window import App
     except Exception as exc:  # noqa: BLE001
         logger.exception("Failed to import application modules")
         _show_startup_error(
-            "Transcriptor - Faltan dependencias",
+            "Hermes - Faltan dependencias",
             "No se pudieron cargar las librerías necesarias.\n\n"
             f"Detalle: {exc}\n\n"
             "Verifica que creaste el entorno virtual 'venv' y ejecutaste "
@@ -81,7 +81,7 @@ def main() -> None:
     except Exception as exc:  # noqa: BLE001
         logger.exception("Unhandled exception in main application loop")
         _show_startup_error(
-            "Transcriptor - Error inesperado",
+            "Hermes - Error inesperado",
             "Ocurrió un error inesperado y la aplicación se cerrará.\n\n"
             f"Detalle: {exc}\n\n"
             f"{traceback.format_exc(limit=3)}\n\n"

@@ -26,7 +26,7 @@ def setup_logging(level: int = logging.INFO) -> logging.Logger:
     """
     global _LOGGER_INITIALIZED
 
-    logger = logging.getLogger("transcriptor")
+    logger = logging.getLogger("hermes")
 
     if _LOGGER_INITIALIZED:
         return logger
@@ -65,7 +65,7 @@ def get_logger(name: str) -> logging.Logger:
         name: Name of the module requesting a logger (typically ``__name__``).
 
     Returns:
-        A logger instance namespaced under ``transcriptor``.
+        A logger instance namespaced under ``hermes``.
     """
     setup_logging()
-    return logging.getLogger(f"transcriptor.{name}")
+    return logging.getLogger(f"hermes.{name}")

@@ -95,7 +95,7 @@ class App(ctk.CTk):
         """Initialize the main window, load configuration and build widgets."""
         super().__init__()
 
-        self.title("Transcriptor de Audio y Video - Diarización Local")
+        self.title("Hermes — Transcripción y Diarización Local")
         self.geometry("1040x780")
         self.minsize(900, 680)
 
@@ -130,10 +130,17 @@ class App(ctk.CTk):
 
         title_label = ctk.CTkLabel(
             header,
-            text="Transcriptor con Diarización de Hablantes",
-            font=ctk.CTkFont(size=22, weight="bold"),
+            text="Hermes",
+            font=ctk.CTkFont(size=24, weight="bold"),
         )
         title_label.grid(row=0, column=0, sticky="w")
+
+        subtitle = ctk.CTkLabel(
+            header,
+            text="Transcripción y diarización local",
+            text_color=COLOR_MUTED,
+        )
+        subtitle.grid(row=0, column=1, sticky="sw", padx=(12, 0), pady=(0, 3))
 
         # Thin accent line under the title; its color follows the active mode.
         self.title_accent = ctk.CTkFrame(header, height=3, width=200, fg_color=COLOR_BLUE)

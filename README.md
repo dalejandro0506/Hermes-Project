@@ -1,4 +1,4 @@
-# Transcriptor de Audio y Video con Diarización de Hablantes
+# Hermes — Transcripción y Diarización de Hablantes
 
 Aplicación de escritorio para Windows que transcribe archivos de audio/video de
 forma 100% local usando **Whisper** (vía `faster-whisper`) y separa el texto
@@ -110,13 +110,13 @@ sin usar la terminal:
 1. Ve a la carpeta `app/`.
 2. Haz **doble clic** en `Crear acceso directo en el Escritorio.vbs`.
 3. Aparecerá un mensaje confirmando que se creó el acceso directo
-   **"Transcriptor"** en tu Escritorio.
+   **"Hermes"** en tu Escritorio.
 4. A partir de ahora, haz doble clic en ese ícono para abrir la aplicación
    (sin ventana de consola).
 
 Este paso solo se hace **una vez**. Si necesitas ver mensajes de error
 durante la ejecución (por ejemplo, para depurar un problema), usa en su
-lugar `Iniciar_Transcriptor.bat`, que abre la aplicación mostrando la
+lugar `Iniciar_Hermes.bat`, que abre la aplicación mostrando la
 consola.
 
 ### Uso
@@ -147,7 +147,7 @@ diagnosticar errores).
 
 ---
 
-## 6. Empaquetado como ejecutable (Transcriptor.exe)
+## 6. Empaquetado como ejecutable (Hermes.exe)
 
 Debido al gran tamaño de las dependencias de PyTorch/Whisper/PyAnnote, se
 recomienda usar **PyInstaller en modo `--onedir`** (carpeta), que es más
@@ -164,7 +164,7 @@ pip install pyinstaller
 ### 6.2 Opción recomendada: `--onedir` (carpeta de distribución)
 
 ```bat
-pyinstaller --noconfirm --windowed --name Transcriptor ^
+pyinstaller --noconfirm --windowed --name Hermes ^
   --collect-all customtkinter ^
   --collect-all faster_whisper ^
   --collect-all pyannote ^
@@ -174,15 +174,15 @@ pyinstaller --noconfirm --windowed --name Transcriptor ^
   main.py
 ```
 
-El resultado queda en `dist\Transcriptor\Transcriptor.exe`. Distribuye toda
-la carpeta `dist\Transcriptor` (no solo el `.exe`), ya que contiene las
+El resultado queda en `dist\Hermes\Hermes.exe`. Distribuye toda
+la carpeta `dist\Hermes` (no solo el `.exe`), ya que contiene las
 librerías y modelos necesarios. Copia `config.json` junto al ejecutable si
 no se incluyó automáticamente.
 
 ### 6.3 Alternativa: `--onefile`
 
 ```bat
-pyinstaller --noconfirm --onefile --windowed --name Transcriptor ^
+pyinstaller --noconfirm --onefile --windowed --name Hermes ^
   --collect-all customtkinter ^
   --collect-all faster_whisper ^
   --collect-all pyannote ^
@@ -192,7 +192,7 @@ pyinstaller --noconfirm --onefile --windowed --name Transcriptor ^
   main.py
 ```
 
-Genera un único `dist\Transcriptor.exe`. El arranque es más lento (debe
+Genera un único `dist\Hermes.exe`. El arranque es más lento (debe
 descomprimirse en un directorio temporal cada vez) y el archivo puede ser muy
 pesado (varios GB) por el tamaño de PyTorch.
 
